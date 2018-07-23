@@ -15,14 +15,21 @@ Place both scripts within the same directory. In the event that both scripts are
 ## Parameters
 in other to run the script you will need to pass in two parameters. 
 
-**The first parameter/argument** (_$1_) is the backup location, this is usually a path, this can be an absolute path, or a relative path.
+**The first parameter/argument** (_$1_) is the directory/file you want to be backed up, this is usually a path, and can be an absolute path, or a relative path.
 
 Absolute Path Example: `/Users/sunday.alabi/Documents`
 Relative Path Example: `./Documents`
 
 **The second parameter/argument** (_$2_) is the maximum number of backups a particular backup/directory can have within the backup directory (which is set in the script as `~/backup`, _~ represents your home directory_ ). 
 
-`[~/path/to/backup.sh] [~/path/to/backup/location] [number of total backups.]`
+`{PATH TO EXECUTING SCRIPT}                 {$1}                                        {$2} `
+`[~/path/to/backup.sh] [~/path/to/directory/you/want/to/be/backed-up] [maximum-number-of-backups-allowed-in-dir]`
 
-The number of total backups can only take digits. for instance 3
+_The number of total backups can only take an integer. for instance 3_
+
+Example: `~/bash_scripts/backup.sh ~/dev.ruffntumblekids.com 5`
+
+The preceding command will run the backup script on the ~/dev.ruffntumblekids.com directory, compressing and zipping it up, and storing it in the ~/backup directory, however if there are 5 backed up zip files for the ~/dev.ruffntumblekids.com directory that are already in existence, then the script will delete the oldest zip file for the specific backed up directory/file and ONLY then create a new one.
+
+
 
