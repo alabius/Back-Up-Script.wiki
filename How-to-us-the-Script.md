@@ -1,11 +1,28 @@
 ## Welcome to the Back-Up-Script wiki!
-The Back up script comes with a cleanup script which is used to do a clean up on the server on the event that that the size becomes large. The essence is to create a cron for auto-backup on the server which automatically run based on user settings. the cleanup script takes care of the server size cleanup. if the number of backups are more than three (3), its deletes the oldest 
+The Back up script comes with a cleanup script which is used to do clean up on the server on the event that that the size of all zipped up files for the specific backup become too large.
+
+The essence is to create a cron script for automatic backing up on the server, which runs based on user settings (arguments passed into the script). the cleanup script (**which is embedded in the backup script**) will delete the oldest backup file, **based on the maximum number of backup files that has been configured** (in the script) FOR THAT SPECIFIC BACKUP. if the number of backups are more than (**_X_**), its deletes the oldest file for that backup once the number of files for that backup exceeds **_X_** 
+
+
+***
+
 
 ## Usage
-Place both scripts on the same directory. On the event that both scripts are not on the same directory, you will need to open backup.sh and edit line 47 to point to the location on backup_cleanup.sh.
+Place both scripts within the same directory. In the event that both scripts are not in the same directory, you will need to open backup.sh and edit line 47 to point to the location where the backup_cleanup.sh file can be found.
+
+***
 
 ## Parameters
-in other to run the script you will need to pass in two parameters, the first is the backup location, and the second is the number of maximum number of backups we can have at a time. This totally depends on your specification. `[~/path/to/backup.sh] [~/path/to/backup/location] [number of total backups.]`
+in other to run the script you will need to pass in two parameters. 
+
+**The first parameter/argument** (_$1_) is the backup location, this is usually a path, this can be an absolute path, or a relative path.
+
+Absolute Path Example: `/Users/sunday.alabi/Documents`
+Relative Path Example: `./Documents`
+
+**The second parameter/argument** (_$2_) is the maximum number of backups a particular backup/directory can have within the backup directory (which is set in the script as `~/backup`, _~ represents your home directory_ ). 
+
+`[~/path/to/backup.sh] [~/path/to/backup/location] [number of total backups.]`
 
 The number of total backups can only take digits. for instance 3
 
