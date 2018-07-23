@@ -23,7 +23,7 @@ Relative Path Example: `./Documents`
 **The second parameter/argument** (_$2_) is the maximum number of backups a particular backup/directory can have within the backup directory (which is set in the script as `~/backup`, _~ represents your home directory_ ). 
 
 `{PATH TO EXECUTING SCRIPT}                 {$1}                                        {$2} `
-`[~/path/to/backup.sh] [~/path/to/directory/you/want/to/be/backed-up] [maximum-number-of-backups-allowed-in-dir]`
+`[~/path/to/backup.sh] [path/to/directory/to/be/backed-up] [maximum-number-of-backups-allowed-in-dir]`
 
 _The number of total backups can only take an integer. for instance 3_
 
